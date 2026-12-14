@@ -1,17 +1,26 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAMEVERSE - متجر الألعاب والتطبيقات</title><link rel="icon" href="ic_launcher.webp">
 <style>
-body{margin:0;background:#0b0a12;color:#f4f2ff;font-family:system-ui,sans-serif}a{color:#38bdf8;text-decoration:none}
-header,main,footer{max-width:900px;margin:auto;padding:14px}header{display:flex;gap:14px;align-items:center}header b{flex:1;font-size:22px}
-img{max-width:100%}.hero{position:relative}.hero img{width:100%;border-radius:22px;display:block}.hero span{position:absolute;right:16px;bottom:12px;font-weight:900}
-.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}.tile{flex:0 0 110px;color:#fff;font-size:13px}.tile img{width:110px;height:110px;object-fit:cover;border-radius:22px;background:#312e81}
-.card{background:#171528;border-radius:16px;padding:14px;margin:10px 0}.gold{color:#f5c451}
-input,select,textarea{width:100%;box-sizing:border-box;background:#171528;color:#fff;border:1px solid #3b3760;border-radius:12px;padding:12px;margin:5px 0;font:inherit}
-input[type=checkbox]{width:auto}button,.btn{display:inline-block;background:#7c3aed;color:#fff;border:0;border-radius:14px;padding:12px 20px;font:700 15px system-ui,sans-serif;cursor:pointer}
-.shots img{height:260px;border-radius:14px}footer{font-size:13px;color:#b4afd0}
+*{box-sizing:border-box}body{margin:0;background:#0b0a12;color:#f4f2ff;font-family:system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden}
+a{color:#38bdf8;text-decoration:none}img{max-width:100%}header,main{max-width:900px;margin:auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:10px}header b{font-size:clamp(22px,7vw,30px);font-weight:900;direction:ltr}
+.hero{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;max-height:380px;width:100%}.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero span,.cat span{position:absolute;inset:auto 0 0 0;padding:30px 12px 10px;background:linear-gradient(transparent,#0b0a12e6);font-weight:900;color:#fff}.hero span{font-size:clamp(15px,4.5vw,22px)}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tile{flex:0 0 clamp(92px,28vw,140px);min-width:0;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block}
+.cat{position:relative;display:block;border-radius:18px;overflow:hidden}.cat img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.row .cat{flex:0 0 clamp(100px,31vw,150px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,42vw),1fr));gap:10px}
+.card{display:block;background:#171528;border-radius:16px;padding:14px;margin:10px 0;color:#f4f2ff;overflow-wrap:anywhere}
+.app{display:flex;gap:12px;align-items:center}.app img{width:64px;height:64px;object-fit:cover;border-radius:16px}.gold{color:#f5c451}
+input,select,textarea{width:100%;background:#171528;color:#fff;border:1px solid #3b3760;border-radius:14px;padding:13px;margin:5px 0;font:16px system-ui,sans-serif}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+button,.btn{display:inline-block;background:#7c3aed;color:#fff;border:0;border-radius:16px;padding:13px 20px;margin:4px 0;font:700 15px system-ui,sans-serif;cursor:pointer}#d{width:100%}
+.shots img{height:min(260px,62vw);border-radius:16px}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:#211f26;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}nav a{flex:1;text-align:center;color:#cac4d0;font-size:12px}
+nav svg{display:block;width:56px;height:30px;padding:3px 16px;margin:0 auto 3px;border-radius:16px;fill:currentColor}nav a.on{color:#fff}nav a.on svg{background:#4a4458}
 </style></head><body>
-<header><img src="ic_launcher.webp" width="40" style="border-radius:10px" alt=""><b>GAMEVERSE</b><a href="#">الرئيسية</a><a href="#updates">التحديثات</a><a href="#dev">المطورون</a></header>
-<main id="m">جارٍ التحميل...</main><footer><a href="#privacy">سياسة الخصوصية والشروط</a></footer>
+<header><b>GAMEVERSE</b><a href="#updates">التحديثات</a></header>
+<main id="m">جارٍ التحميل...</main>
+<nav><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3L3 11h2v9h5v-6h4v6h5v-9h2z"/></svg>الرئيسية</a><a href="#cats"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>التصنيفات</a><a href="#search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.200 12.600L19.600 21 21 19.600l-5.400-5.400A7 7 0 0 0 10 3zM10 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>البحث</a><a href="#dev"><svg viewBox="0 0 24 24"><path d="M12 3a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM3 21c0-4.500 4-7 9-7s9 2.500 9 7z"/></svg>حسابي</a></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -28,20 +37,22 @@ let apps = [], cfg = {};
 async function load(){ cfg = (await getDoc(doc(db,'settings','site'))).data() || {}; apps = (await getDocs(query(collection(db,'apps'), where('visible','==',true)))).docs.map(d => ({id:d.id, ...d.data()})); }
 const log = (appId, type) => addDoc(collection(db,'events'), {appId, type, at:serverTimestamp()}).catch(()=>{});
 
+const catTile = (c,i) => `<a class="cat" href="#c=${i}"><img src="cat_${keys[i]}.webp" alt=""><span>${c}</span></a>`;
+const appRow = a => `<a class="card app" href="#g=${esc(a.id)}"><img src="${src(a.iconUrl)}" alt=""><div><b>${esc(a.name)}</b><br>${esc(a.developerName)}<br><small>${esc(a.category)} | ${esc(a.size)}</small></div></a>`;
+const empty = '<p style="text-align:center"><img src="empty_state.webp" width="190" alt="" style="border-radius:28px"><br>لا يوجد محتوى منشور بعد</p>';
 function home(cat){
+  if (cat != null) { const l = apps.filter(a => a.category === cats[cat]); m.innerHTML = `<h2>${cats[cat]}</h2>` + (l.map(appRow).join('') || empty); return; }
   m.innerHTML = `<div class="hero"><img src="hero_banner.webp" alt=""><span>متجر الألعاب والتطبيقات</span></div>
   ${cfg.notice ? `<div class="card">${esc(cfg.notice)}</div>` : ''}
-  ${/^https:\/\/www\.mediafire\.com\//.test(cfg.apkUrl || '') ? `<p><a class="btn" href="${esc(cfg.apkUrl)}">حمّل تطبيق المتجر</a></p>` : ''}
-  <input id="q" placeholder="ابحث بالاسم أو التصنيف"><h3>التصنيفات</h3>
-  <div class="row">${cats.map((c,i)=>`<a class="tile" href="#c=${i}"><img src="cat_${keys[i]}.webp" alt=""><br>${c}</a>`).join('')}</div><div id="l"></div>`;
+  ${/^https:\/\/www\.mediafire\.com\//.test(cfg.apkUrl || '') ? `<a class="btn" href="${esc(cfg.apkUrl)}">حمّل تطبيق المتجر</a>` : ''}
+  <h3>التصنيفات</h3><div class="row">${cats.map(catTile).join('')}</div>
+  ${shelf('ألعاب مميزة', apps.filter(a=>a.featured))}${shelf('تعمل بدون إنترنت', apps.filter(a=>a.offline))}${shelf('كل المحتوى', apps)}${apps.length ? '' : empty}
+  <p><a href="#privacy">سياسة الخصوصية والشروط</a></p>`;
+}
+function search(){
+  m.innerHTML = '<input id="q" placeholder="ابحث بالاسم أو التصنيف"><div id="l"></div>';
   const q = document.getElementById('q'), l = document.getElementById('l');
-  const show = () => {
-    const found = apps.filter(a => (cat == null || a.category === cats[cat]) && ((a.name||'') + a.category).toLowerCase().includes(q.value.toLowerCase()));
-    l.innerHTML = found.length ? (cat == null && !q.value
-      ? shelf('ألعاب مميزة', found.filter(a=>a.featured)) + shelf('بدون إنترنت', found.filter(a=>a.offline)) + shelf('كل المحتوى', found)
-      : shelf(cat == null ? 'النتائج' : cats[cat], found))
-      : '<p style="text-align:center"><img src="empty_state.webp" width="200" alt=""><br>لا يوجد محتوى</p>';
-  };
+  const show = () => { l.innerHTML = apps.filter(a => ((a.name||'') + a.category).toLowerCase().includes(q.value.toLowerCase())).map(appRow).join('') || empty; };
   q.oninput = show; show();
 }
 
@@ -74,7 +85,13 @@ async function game(id){
   s.onclick = () => { log(id,'share'); navigator.share ? navigator.share({title:a.name, url:location.href}).catch(()=>{}) : navigator.clipboard.writeText(location.href).then(()=>alert('تم نسخ الرابط')); };
 }
 
-const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => alert('تعذر الدخول: ' + e.code));
+const provider = new GoogleAuthProvider(); provider.setCustomParameters({prompt:'select_account'});
+function login(){
+  if (/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent)) return alert('جوجل لا يسمح بالدخول من داخل هذا التطبيق. افتح الموقع في متصفح Chrome.');
+  const why = {'auth/unauthorized-domain':'نطاق الموقع غير مضاف في Firebase > Authentication > Settings > Authorized domains: ' + location.hostname,
+    'auth/popup-blocked':'المتصفح منع النافذة، اسمح بالنوافذ المنبثقة', 'auth/operation-not-allowed':'فعّل Google في Firebase Authentication'};
+  signInWithPopup(auth, provider).catch(e => alert('تعذر الدخول: ' + (why[e.code] || e.code)));
+}
 async function shrink(file, max, square){
   const b = await createImageBitmap(file), side = Math.min(b.width, b.height);
   const w = square ? side : b.width, h = square ? side : b.height, k = Math.min(1, max / Math.max(w, h));
@@ -90,7 +107,7 @@ async function dev(){
   const names = {pending:'قيد المراجعة', approved:'تمت الموافقة', rejected:'مرفوض', changes:'يحتاج إلى تعديل'};
   const sel = (n, label, opts) => `<select name="${n}" required><option value="">${label}</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
   const inp = (n, label, extra='required') => `<input name="${n}" placeholder="${label}" ${extra}>`;
-  m.innerHTML = `<h2>مركز المطورين</h2><p>${esc(u.displayName)} <button id="out">خروج</button></p><form id="f">
+  m.innerHTML = `<h2>مركز المطورين</h2><p>${esc(u.displayName)} <button id="out">خروج</button></p><form id="f" novalidate>
   ${inp('developerName','اسمك أو اسم الاستوديو')}${inp('name','اسم اللعبة')}<textarea name="description" placeholder="الوصف" rows="4" required></textarea>
   ${inp('version','الإصدار')}${inp('size','الحجم بالميجا','type="number" min="1" required')}${inp('mediafireUrl','رابط MediaFire')}
   ${sel('category','التصنيف',cats)}${sel('requirements','متطلبات التشغيل',["Android 7+","Android 8+","Android 9+","Android 10+","Android 11+","Android 12+"])}
@@ -116,7 +133,10 @@ async function dev(){
     e.preventDefault();
     const v = Object.fromEntries(new FormData(f)); v.hasAds = 'hasAds' in v; v.offline = 'offline' in v;
     for (const k in v) if (typeof v[k] === 'string') v[k] = v[k].trim();
-    if (!/^https:\/\/www\.mediafire\.com\/(file|file_premium)\/.+/.test(v.mediafireUrl)) return alert('رابط MediaFire غير صحيح');
+    v.mediafireUrl = v.mediafireUrl.replace(/^(https?:\/\/)?(www\.)?mediafire\.com\//, 'https://www.mediafire.com/');
+    const missing = [...f.elements].filter(el => el.required && (el.type === 'checkbox' ? !el.checked : !el.value)).map(el => el.placeholder || (el.id === 'icon' ? 'الأيقونة' : el.options ? el.options[0].text : 'الإقرار'));
+    if (missing.length) return alert('ناقص: ' + missing.join('، '));
+    if (!/^https:\/\/www\.mediafire\.com\/(file|file_premium)\/.+/.test(v.mediafireUrl)) return alert('رابط MediaFire لازم يكون رابط ملف، وليس مجلد');
     if ((v.hasAds || v.privacyUrl) && !v.privacyUrl.startsWith('https://')) return alert('أدخل رابط سياسة خصوصية يبدأ بـ https');
     const button = f.querySelector('button'); button.disabled = true;
     try {
@@ -128,15 +148,18 @@ async function dev(){
       await setDoc(doc(db,'developers',u.uid), {studioName:v.developerName, suspended:false}).catch(()=>{});
       await addDoc(collection(db,'submissions'), {...v, developerId:u.uid, status:'pending', rightsConfirmed:true});
       alert('تم الإرسال للمراجعة'); dev();
-    } catch (err) { alert('تعذر الإرسال: ' + (err.code || err.message)); button.disabled = false; }
+    } catch (err) { alert(err.code === 'permission-denied' ? 'رُفض الإرسال: انشر آخر ملف firestore.rules في Firebase' : 'تعذر الإرسال: ' + (err.code || err.message)); button.disabled = false; }
   };
 }
 
 const privacy = `<h2>سياسة الخصوصية وشروط الاستخدام</h2><p>عند الدخول بحساب Google تُحفظ بيانات حسابك (الاسم والبريد والصورة) في خدمة Firebase من Google. المشاهدات ونقرات التحميل والمشاركة تُسجل دون ربطها بحسابك، أما الإعجاب والمشاهدة الموثقة فترتبط بمعرّف حسابك. تطبيق المتجر يعرض إعلانات Google AdMob، وقد تجمع Google معرّف الإعلانات وبيانات الجهاز لعرضها.</p><p>انشر فقط ما تملك حقوق توزيعه. ممنوع الملفات الضارة والألعاب المعدّلة أو المقرصنة والنقرات المفتعلة. للإدارة رفض أو إخفاء أي محتوى. التحميل من MediaFire خدمة خارجية.</p>`;
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)); scrollTo(0,0);
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
   if (h.startsWith('g=')) game(h.slice(2));
   else if (h === 'dev') dev();
+  else if (h === 'cats') m.innerHTML = `<h2>التصنيفات</h2><div class="grid">${cats.map(catTile).join('')}</div>`;
+  else if (h === 'search') search();
   else if (h === 'updates') m.innerHTML = `<h2>تحديثات المتجر</h2><div class="card"><b>${cfg.latestCode ? 'الإصدار رقم ' + esc(cfg.latestCode) : ''}</b>
     <p style="white-space:pre-wrap">${esc(cfg.updateNotes || 'لا توجد تحديثات منشورة بعد')}</p>
     ${/^https:\/\/www\.mediafire\.com\//.test(cfg.apkUrl || '') ? `<a class="btn" href="${esc(cfg.apkUrl)}">تحميل المتجر</a>` : ''}</div>`;
