@@ -1,5 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GAMEVERSE - متجر الألعاب والتطبيقات</title><link rel="icon" href="ic_launcher.webp">
+<title>تحميل ألعاب وتطبيقات أندرويد APK - متجر GAMEVERSE العربي</title>
+<meta name="description" content="GAMEVERSE متجر ألعاب وتطبيقات أندرويد عربي: ألعاب خفيفة وألعاب بدون نت من مطورين مستقلين، وانشر لعبتك مجاناً."><link rel="canonical" href="https://elshaarwy23.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="تحميل ألعاب وتطبيقات أندرويد APK - متجر GAMEVERSE العربي"><meta property="og:description" content="GAMEVERSE متجر ألعاب وتطبيقات أندرويد عربي: ألعاب خفيفة وألعاب بدون نت من مطورين مستقلين، وانشر لعبتك مجاناً."><meta property="og:image" content="https://elshaarwy23.github.io/hero_banner.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "GAMEVERSE", "url": "https://elshaarwy23.github.io/", "inLanguage": "ar", "description": "GAMEVERSE متجر ألعاب وتطبيقات أندرويد عربي: ألعاب خفيفة وألعاب بدون نت من مطورين مستقلين، وانشر لعبتك مجاناً."}</script><link rel="icon" href="ic_launcher.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0a12;color:#f4f2ff;font-family:system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden}
 a{color:#38bdf8;text-decoration:none}img{max-width:100%}header,main{max-width:900px;margin:auto;padding:0 16px}
@@ -20,6 +23,7 @@ nav svg{display:block;width:56px;height:30px;padding:3px 16px;margin:0 auto 3px;
 </style></head><body>
 <header><b>GAMEVERSE</b><a href="#updates">التحديثات</a></header>
 <main id="m">جارٍ التحميل...</main>
+<p style="max-width:900px;margin:20px auto;padding:0 16px;color:#b4afd0;font-size:13px">متجر GAMEVERSE لتحميل ألعاب أندرويد وتطبيقات APK: أكشن، مغامرات، سباقات، ألغاز، ألعاب خفيفة وألعاب بدون إنترنت. للمطورين العرب: انشر لعبتك مجاناً وتابع التحميلات والإعجابات.</p>
 <nav><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3L3 11h2v9h5v-6h4v6h5v-9h2z"/></svg>الرئيسية</a><a href="#cats"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>التصنيفات</a><a href="#search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.200 12.600L19.600 21 21 19.600l-5.400-5.400A7 7 0 0 0 10 3zM10 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>البحث</a><a href="#dev"><svg viewBox="0 0 24 24"><path d="M12 3a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM3 21c0-4.500 4-7 9-7s9 2.500 9 7z"/></svg>حسابي</a></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -107,7 +111,23 @@ async function dev(){
   const names = {pending:'قيد المراجعة', approved:'تمت الموافقة', rejected:'مرفوض', changes:'يحتاج إلى تعديل'};
   const sel = (n, label, opts) => `<select name="${n}" required><option value="">${label}</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
   const inp = (n, label, extra='required') => `<input name="${n}" placeholder="${label}" ${extra}>`;
-  m.innerHTML = `<h2>مركز المطورين</h2><p>${esc(u.displayName)} <button id="out">خروج</button></p><form id="f" novalidate>
+  const count = async q => (await getCountFromServer(q)).data().count;
+  const events = (id,t) => count(query(collection(db,'events'), where('appId','==',id), where('type','==',t)));
+  let stats = [], verified = false;
+  try {
+    stats = await Promise.all(apps.filter(a => a.developerId === u.uid).map(async a => ({a,
+      d: await events(a.id,'download_click'), v: await events(a.id,'view'), l: await count(collection(db,'apps',a.id,'likes'))})));
+    verified = !!(await getDoc(doc(db,'developers',u.uid))).data()?.verified;
+  } catch (e) { console.log(e); }
+  if (location.hash !== '#dev') return;
+  const sum = k => stats.reduce((n,x) => n + x[k], 0);
+  const box1 = (n,t) => `<div><b style="font-size:22px">${n}</b><br><small>${t}</small></div>`;
+  m.innerHTML = `<div class="card" style="text-align:center;background:linear-gradient(135deg,#4c1d95,#1d4ed8,#171528)">
+  <img src="${src(u.photoURL)}" width="84" height="84" style="border-radius:50%" alt="" referrerpolicy="no-referrer"><h2 style="margin:6px">${esc(u.displayName)}</h2><small>${esc(u.email)}</small>
+  ${verified ? '<p class="gold">✓ مطور موثق</p>' : ''}<div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px">${box1(stats.length,'الألعاب')}${box1(sum('d'),'نقرات التحميل')}${box1(sum('l'),'الإعجابات')}${box1(sum('v'),'المشاهدات')}</div></div>
+  <h3>توثيق الحساب</h3><progress max="100000" value="${sum('d')}" style="width:100%"></progress><p>${sum('d')} من 100000 نقرة تحميل، ثم موافقة إدارة المتجر</p>
+  ${stats.map(x => `<div class="card app"><img src="${src(x.a.iconUrl)}" alt=""><div><b>${esc(x.a.name)}</b><br><small>تحميل ${x.d} | ♥ ${x.l} | مشاهدة ${x.v}</small></div></div>`).join('')}
+  <h2>انشر لعبتك</h2><p><button id="out">خروج</button></p><form id="f" novalidate>
   ${inp('developerName','اسمك أو اسم الاستوديو')}${inp('name','اسم اللعبة')}<textarea name="description" placeholder="الوصف" rows="4" required></textarea>
   ${inp('version','الإصدار')}${inp('size','الحجم بالميجا','type="number" min="1" required')}${inp('mediafireUrl','رابط MediaFire')}
   ${sel('category','التصنيف',cats)}${sel('requirements','متطلبات التشغيل',["Android 7+","Android 8+","Android 9+","Android 10+","Android 11+","Android 12+"])}
