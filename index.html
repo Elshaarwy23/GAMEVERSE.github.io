@@ -44,11 +44,18 @@ const log = (appId, type) => addDoc(collection(db,'events'), {appId, type, at:se
 const catTile = (c,i) => `<a class="cat" href="#c=${i}"><img src="cat_${keys[i]}.webp" alt=""><span>${c}</span></a>`;
 const appRow = a => `<a class="card app" href="#g=${esc(a.id)}"><img src="${src(a.iconUrl)}" alt=""><div><b>${esc(a.name)}</b><br>${esc(a.developerName)}<br><small>${esc(a.category)} | ${esc(a.size)}</small></div></a>`;
 const empty = '<p style="text-align:center"><img src="empty_state.webp" width="190" alt="" style="border-radius:28px"><br>لا يوجد محتوى منشور بعد</p>';
+// A direct .apk link downloads from the site itself; MediaFire links open their page.
+function apkButton(){
+  const u = cfg.apkUrl || '', direct = /^https:\/\/\S+\.apk$/i.test(u) && !u.includes('mediafire.com');
+  if (!direct && !/^https:\/\/www\.mediafire\.com\//.test(u)) return '';
+  return `<a class="btn" href="${esc(u)}" ${direct ? 'download' : ''}>حمّل تطبيق المتجر</a>` +
+    (direct ? '<p><small>بعد التنزيل افتح الملف واضغط «تثبيت»، واسمح بالتثبيت من المتصفح إن طُلب منك.</small></p>' : '');
+}
 function home(cat){
   if (cat != null) { const l = apps.filter(a => a.category === cats[cat]); m.innerHTML = `<h2>${cats[cat]}</h2>` + (l.map(appRow).join('') || empty); return; }
   m.innerHTML = `<div class="hero"><img src="hero_banner.webp" alt=""><span>متجر الألعاب والتطبيقات</span></div>
   ${cfg.notice ? `<div class="card">${esc(cfg.notice)}</div>` : ''}
-  ${/^https:\/\/www\.mediafire\.com\//.test(cfg.apkUrl || '') ? `<a class="btn" href="${esc(cfg.apkUrl)}">حمّل تطبيق المتجر</a>` : ''}
+  ${apkButton()}
   <h3>التصنيفات</h3><div class="row">${cats.map(catTile).join('')}</div>
   ${shelf('ألعاب مميزة', apps.filter(a=>a.featured))}${shelf('تعمل بدون إنترنت', apps.filter(a=>a.offline))}${shelf('كل المحتوى', apps)}${apps.length ? '' : empty}
   <p><a href="#privacy">سياسة الخصوصية والشروط</a></p>`;
@@ -182,7 +189,7 @@ function route(){
   else if (h === 'search') search();
   else if (h === 'updates') m.innerHTML = `<h2>تحديثات المتجر</h2><div class="card"><b>${cfg.latestCode ? 'الإصدار رقم ' + esc(cfg.latestCode) : ''}</b>
     <p style="white-space:pre-wrap">${esc(cfg.updateNotes || 'لا توجد تحديثات منشورة بعد')}</p>
-    ${/^https:\/\/www\.mediafire\.com\//.test(cfg.apkUrl || '') ? `<a class="btn" href="${esc(cfg.apkUrl)}">تحميل المتجر</a>` : ''}</div>`;
+    ${apkButton()}</div>`;
   else if (h === 'privacy') m.innerHTML = privacy + (cfg.contactEmail ? `<p>للتواصل: ${esc(cfg.contactEmail)}</p>` : '');
   else home(h.startsWith('c=') ? Number(h.slice(2)) : null);
 }
