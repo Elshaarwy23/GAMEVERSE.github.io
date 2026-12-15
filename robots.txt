@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://elshaarwy23.github.io/GAMEVERSE.github.io/sitemap.xml
